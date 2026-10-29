@@ -45,6 +45,70 @@ I design and buld enteprise level software solutions that uses data and computat
 
 * **Observability Architecture** — Designing an independent observation and delivery capability that can be used within PremiumVentures without coupling observation delivery to critical execution.
 
+  ### Observability Architecture Map
+
+  Observations are created at execution boundaries and handed off to a coordinator that routes them to either live delivery or durable processing. The live path supports immediate diagnostics and other subscribers; the durable path buffers work, applies retry or quarantine handling, stores accepted observations, and exposes them to testing and inspection consumers.
+
+  ```mermaid
+  flowchart TD
+      EXEC["Execution component"]
+      EO["ExecutionObservation"]
+      FACTORY["ObservationFactory"]
+      CTX["ObservationContext / sequence / causality"]
+      SINK["ObservationSink / handoff"]
+      COORD["ObservationDeliveryCoordinator"]
+
+      EXEC --> EO
+      EO --> FACTORY
+      FACTORY --> CTX
+      FACTORY --> SINK
+      SINK --> COORD
+
+      COORD --> LIVE["LiveObservationDeliveryPath"]
+      COORD --> INGRESS["Durable ingress adapter"]
+
+      subgraph LIVEPATH["LIVE DELIVERY PATH"]
+          LIVE --> BROADCAST["Live distribution mechanism"]
+          BROADCAST --> LIVE_CONSUMER["Live consumers"]
+          LIVE_CONSUMER --> CONSOLE["Console / live diagnostic view"]
+          BROADCAST -.-> OTHER_LIVE["Other live subscribers"]
+      end
+
+      subgraph DURABLEPATH["DURABLE DELIVERY PIPELINE"]
+          INGRESS --> ING["ObservationIngress"]
+          ING --> BUFFER["ObservationBuffer"]
+          ING --> NOTIFIER["ObservationWorkNotifier"]
+          NOTIFIER --> WORKER["ObservationDeliveryWorker"]
+          BUFFER -->|"takeBatch(limit)"| WORKER
+
+          WORKER --> VALIDATE["Validate batch"]
+          VALIDATE --> DPATH["Durable observation delivery path"]
+          DPATH --> STORE["ObservationStore"]
+          STORE --> DB[("PostgreSQL observations table")]
+
+          WORKER --> POLICY["ObservationDeliveryRetryPolicy"]
+          POLICY --> DECISION{"Retry or quarantine?"}
+          DECISION -->|"RETRY after delay"| RETRY["Release / schedule retry safely"]
+          RETRY --> BUFFER
+          DECISION -->|"QUARANTINE"| QUARANTINE["ObservationQuarantine"]
+          QUARANTINE --> QSTORE[("QuarantineStore / PostgreSQL")]
+          STORE -->|"Confirmed acceptance"| ACK["Acknowledge buffer batch"]
+          ACK --> DONE["Batch removed from active buffer"]
+      end
+
+      DB --> READ["Durable read / query interface"]
+      READ --> TESTS["Testing and verification consumers"]
+      READ --> INSPECT["Inspection / reporting consumers"]
+
+      classDef live fill:#e8f3ff,stroke:#3975a8,color:#172b3a
+      classDef durable fill:#e9f6ec,stroke:#438451,color:#17351f
+      classDef store fill:#fff2d8,stroke:#b48224,color:#49350e
+
+      class LIVE,BROADCAST,LIVE_CONSUMER,CONSOLE,OTHER_LIVE live
+      class ING,BUFFER,NOTIFIER,WORKER,VALIDATE,DPATH,POLICY,DECISION,RETRY,QUARANTINE,ACK durable
+      class DB,QSTORE,STORE store
+  ```
+
 * **Framework-Agnostic Presentation Architecture** — Designing Talai around semantic projections, scenes, primitives, themes, and renderer boundaries so presentation contracts remain independent of Angular or a specific UI library while existing technologies can provide concrete implementations.
 
 * **Domain-Agnostic Flow Architecture** — Designing reusable flow execution and management capabilities with explicit boundaries between domain concerns, execution, decision-making, and projection.
@@ -59,4 +123,3 @@ I design and buld enteprise level software solutions that uses data and computat
 
 * [GitHub](https://github.com/Kurui-berur/)
 * [LinkedIn](https://www.linkedin.com/in/christopher-ivey2023/)
-
