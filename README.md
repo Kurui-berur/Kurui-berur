@@ -1,4 +1,4 @@
-# GEOFREY KIPKOGEI KURUI
+# CHRITOPHER IVEY
 
 I design and buld enteprise level software solutions that uses data and computation to solve complex problems and also customer experience and developer friendly products i design around  around observability,scallability,explicit boundaries and well defined contracts
 
