@@ -1,4 +1,4 @@
-# CHRISTOPHER IVEY
+# GEOFREY KIPKOGEI KURUI
 
 I design and buld enteprise level software solutions that uses data and computation to solve complex problems and also customer experience and developer friendly products i design around  around observability,scallability,explicit boundaries and well defined contracts
 
@@ -14,7 +14,8 @@ I design and buld enteprise level software solutions that uses data and computat
 
 ### [PREMIUMVENTURES1](https://github.com/Kurui-berur/premiumventures1)
 
-- A domain-agnostic, event-driven flow architecture for executing and managing flows, coordinating decision-making, and projecting flow state. The architecture also explores domain fixture and initialization capabilities, where an entire domain can be assembled and initialized as a controlled test world, analogous to setting up a complete test fixture for a test scenario.
+- A domain-agnostic, event-driven flow architecture for executing and managing flows, coordinating decision-making, and projecting flow state. The architecture also explores domain fixture and initialization capabilities, where an entire domain can be assembled and initialized as a controlled test world, analogos to setting up a complete test fixture for a test scenario.
+
 
 
 ### [TALAI](https://github.com/Kurui-berur/Talai)
